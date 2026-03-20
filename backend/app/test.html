@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>AI 回答（流式效果）：</h1>
+  <div id="answer" style="font-size: 18px;"></div>
+
+  <script>
+    async function chat() {
+      const response = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: "讲FastAPI"
+        })
+      });
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      const answerDiv = document.getElementById("answer");
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        answerDiv.innerHTML += decoder.decode(value);
+      }
+    }
+
+    chat();
+  </script>
+</body>
+</html>

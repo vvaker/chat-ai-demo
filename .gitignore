@@ -1,0 +1,16 @@
+# 前端
+frontend/node_modules
+frontend/dist
+
+# Python 后端
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+backend/venv
+backend/.env
+
+# 系统
+.DS_Store
+*.log
+**/.vscode/
